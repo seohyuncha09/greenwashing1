@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenwash Self-Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Greenwash Self-Detector</h1>
+        <div class="mode-toggle">
+            <button id="mode-validated" class="toggle-btn active">Validated Cases (Free)</button>
+            <button id="mode-live" class="toggle-btn">Live Analysis (Uses Quota)</button>
+        </div>
+    </header>
+
+    <div id="validated-controls" class="controls">
+        <select id="case-select">
+            <!-- Populated by JS -->
+        </select>
+        <label>
+            <input type="checkbox" id="cached-toggle" checked>
+            Use Cached Results (Free)
+        </label>
+        <button id="run-btn">Run Analysis</button>
+    </div>
+
+    <div id="live-controls" class="controls hidden">
+        <div style="width: 100%; display: flex; flex-direction: column; gap: 15px;">
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 250px;">
+                    <label style="margin-bottom: 8px;">1. Select Evidence Base</label>
+                    <select id="live-case-select" style="width: 100%;">
+                        <option value="A">Case A (Northwind Apparel)</option>
+                        <option value="B">Case B (Helios Foods)</option>
+                        <option value="C">Case C (The Pile)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <label>2. Type a claim (or pick an example)</label>
+            <div id="example-claims" class="example-pills">
+                <!-- Javascript will populate examples here based on the select above -->
+            </div>
+            
+            <textarea id="custom-claim-input" rows="3" placeholder="e.g. 'All our cotton products are made from organic cotton'"></textarea>
+            
+            <button id="run-live-btn" style="background: linear-gradient(135deg, #ea580c, #c2410c); margin-top: 10px;">⚡ Run Live Analysis</button>
+        </div>
+    </div>
+    
+    <div id="agent-tracker" class="hidden">
+        <div class="step" id="step-extractor">Extractor</div>
+        <div class="step" id="step-assessor">Assessor</div>
+        <div class="step" id="step-reviewer">Reviewer</div>
+    </div>
+
+    <div id="step-controls" class="hidden" style="text-align: center; margin-bottom: 20px;">
+        <button id="next-claim-btn" style="padding: 15px 30px; font-size: 1.1rem; background: #ea580c;">Process Next Claim</button>
+    </div>
+
+    <main id="results-container">
+        <!-- Claim cards will be injected here -->
+        <div class="loading hidden" id="loading-spinner">Running analysis...</div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
